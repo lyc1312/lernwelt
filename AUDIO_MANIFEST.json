@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "Zuordnung Audio-ID → Lerninhalt. 'tts' = Gerätestimme (ganze Wörter/Sätze), 'webaudio' = erzeugte Töne, 'recording' = vorproduzierte Aufnahme. Status 'pending' = noch nicht freigegeben, Aufgabe ist deaktiviert.",
+  "entries": [
+    { "id": "instruction_*", "source": "tts", "content": "alle Aufgabenstellungen (Text im Aufgabenobjekt)", "status": "technisch geprüft, Hörprüfung auf Zielgeräten ausstehend" },
+    { "id": "word_<bild>", "source": "tts", "content": "ganze Wörter der Bildbibliothek (src/art/pictures.tsx)", "status": "Hörprüfung ausstehend" },
+    { "id": "number_01..09", "source": "tts", "content": "Ziffernwörter für 'Zahlen hören' (eins … neun)", "status": "Hörprüfung ausstehend" },
+    { "id": "tone_pitch_pair", "source": "webaudio", "content": "zwei Sinustöne 300–900 Hz, 0,6 s", "status": "technisch geprüft (Reihenfolge = Lösung, Test)" },
+    { "id": "tone_length_pair", "source": "webaudio", "content": "zwei Sinustöne, Dauer 0,25–1,0 s", "status": "technisch geprüft" },
+    { "id": "tone_count", "source": "webaudio", "content": "1–7 kurze Töne", "status": "technisch geprüft" },
+    { "id": "chime_ok", "source": "webaudio", "content": "660→880 Hz, sehr leise", "status": "technisch geprüft" },
+    { "id": "phoneme_*", "source": "recording", "content": "Einzellaute /m/, /a/ … (nicht Buchstabennamen)", "status": "pending – Aufnahme + logopädische Prüfung nötig" },
+    { "id": "letter_name_*", "source": "recording", "content": "Buchstabennamen 'Em', 'Be' …", "status": "pending" },
+    { "id": "rhyme_*", "source": "recording", "content": "Reimwortpaare", "status": "pending" },
+    { "id": "animal_*", "source": "recording", "content": "Tiergeräusche (lizenzfrei, z. B. CC0)", "status": "pending" },
+    { "id": "everyday_*", "source": "recording", "content": "Alltagsgeräusche", "status": "pending" }
+  ]
+}
