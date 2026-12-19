@@ -4,3 +4,4 @@ dist-single
 privat/
 test-results
 playwright-report
+.claude/
