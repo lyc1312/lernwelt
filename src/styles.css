@@ -192,6 +192,14 @@ h1, h2, h3 { margin: .2em 0; line-height: 1.2; }
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
 .ex-emoji { font-size: 3rem; }
 .breath.on .mascot { animation: breathe 8s ease-in-out infinite; }
+.break-dots { display: flex; gap: 8px; justify-content: center; margin: 4px 0 2px; }
+.break-dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.break-dots span.done { background: var(--lav); opacity: .5; }
+.break-dots span.now { background: var(--lav); transform: scale(1.25); }
+.hold-bar { width: min(320px, 80vw); height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 6px auto 14px; }
+.hold-bar span { display: block; height: 100%; width: 0; background: var(--lav); border-radius: 4px; animation: holdfill linear forwards; }
+@keyframes holdfill { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hold-bar span { animation: none; width: 100%; opacity: .4; } }
 @keyframes breathe { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.12); } }
 
 /* parents */

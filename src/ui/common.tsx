@@ -32,6 +32,7 @@ const ICONS: Record<string, string> = {
   back: 'M15 5 L8 12 L15 19',
   help: 'M9 9 C9 6 15 6 15 9 C15 11 12 11.5 12 14 M12 17.5 V18',
   pause: 'M8 5 V19 M16 5 V19',
+  play: 'M8 5 L19 12 L8 19 Z',
   skip: 'M6 5 L14 12 L6 19 M17 5 V19',
   home: 'M4 11 L12 4 L20 11 M6 10 V20 H18 V10',
   lock: 'M7 11 V8 C7 4 17 4 17 8 V11 M5 11 H19 V20 H5 Z',

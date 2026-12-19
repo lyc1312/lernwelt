@@ -93,7 +93,7 @@ export function TaskRunner({ plan, onExit, title }: Props) {
       setFb({ kind: 'learn', text, extra });
       void audio.speak(text + (extra ? ' ' + extra : ''));
     } else {
-      const text = (task.kind === 'choice' && task.okText) || pickText(PRAISE);
+      const text = (task.kind === 'choice' && task.okText) || (task.kind === 'trace' ? (o === 'independent' ? 'Schön genau auf der Spur geblieben!' : 'Gut gemacht! Nächstes Mal noch ein bisschen näher an der Spur.') : pickText(PRAISE));
       setFb({ kind: 'good', text, extra });
       void (async () => { await audio.chime('ok'); await audio.speak(text + (extra ? ' ' + extra : '')); })();
     }

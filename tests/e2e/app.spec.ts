@@ -236,3 +236,60 @@ test('Buchstabenwelt: Lautsprecher auf Antwortkarten liest nur vor und zählt ni
   }
   expect(errors).toEqual([]);
 });
+
+test('Schreibwerkstatt: genau nachfahren wird gelobt, Kritzeln nicht', async ({ page }) => {
+  const errors = watchErrors(page);
+  await startApp(page);
+  await page.locator('.world-tile', { hasText: 'Schreibwerkstatt' }).click();
+  const card = page.locator('.act-card', { hasText: 'Schwungübungen' });
+  await card.locator('.ldot').nth(0).click();
+  await card.locator('.act-main').click();
+  const canvas = page.locator('.trace-canvas');
+  await expect(canvas).toBeVisible();
+  const box = (await canvas.boundingBox())!;
+  const toScreen = ([x, y]: [number, number]) => [box.x + (x / 300) * box.width, box.y + (y / 200) * box.height] as const;
+  const stroke = async (pts: [number, number][]) => {
+    const [sx, sy] = toScreen(pts[0]);
+    await page.mouse.move(sx, sy); await page.mouse.down();
+    for (const p of pts.slice(1)) { const [x, y] = toScreen(p); await page.mouse.move(x, y, { steps: 2 }); }
+    await page.mouse.up();
+  };
+
+  // 1) Kritzeln über die ganze Fläche → keine Lob-Karte
+  const scribble: [number, number][] = [];
+  for (let y = 10; y < 200; y += 15) scribble.push([10, y], [290, y + 7]);
+  await stroke(scribble);
+  await page.locator('.trace .btn.primary').click();
+  await page.waitForTimeout(400);
+  await expect(page.locator('.fb-card')).toHaveCount(0);
+
+  // 2) Genau entlang der Vorlage → Lob
+  await page.locator('.trace .btn.soft').click(); // Nochmal (leert die Fläche)
+  const guide: [number, number][] = await page.evaluate(() => {
+    const p = document.querySelector('.trace-guide path') as SVGPathElement;
+    const len = p.getTotalLength();
+    return Array.from({ length: 80 }, (_, i) => { const q = p.getPointAtLength((len * i) / 79); return [q.x, q.y] as [number, number]; });
+  });
+  await stroke(guide);
+  await page.locator('.trace .btn.primary').click();
+  await expect(page.locator('.fb-card')).toBeVisible();
+  await expect(page.locator('.fb-card')).toContainText('Spur');
+  expect(errors).toEqual([]);
+});
+
+test('Bewegungspause läuft von selbst weiter und lässt sich anhalten', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors = watchErrors(page);
+  await startApp(page);
+  await page.locator('.quick-btn.move').click();
+  await page.locator('.tile', { hasText: 'Ausschütteln' }).click();
+  const dots = page.locator('.break-dots span');
+  await expect(dots.nth(0)).toHaveClass(/now/);
+  await expect(dots.nth(1)).toHaveClass(/now/, { timeout: 10_000 }); // ohne Tippen weiter
+  await page.getByRole('button', { name: /Anhalten/ }).click();
+  await page.waitForTimeout(7_000);
+  await expect(dots.nth(1)).toHaveClass(/now/); // angehalten → bleibt stehen
+  await page.getByRole('button', { name: /Weiter/ }).click();
+  await expect(dots.nth(2)).toHaveClass(/now/, { timeout: 12_000 });
+  expect(errors).toEqual([]);
+});

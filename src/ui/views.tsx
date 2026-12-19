@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { scoreTrace, type TraceMask } from '../core/trace';
 import type { ArrowTask, AudioSpanTask, ChoiceTask, GoNoGoTask, OpenTask, Outcome, PicMemoryTask, SequenceTask, TraceTask } from '../core/types';
 import { VisualView } from '../art/Visual';
 import { PICS } from '../art/pictures';
@@ -320,6 +321,7 @@ export function GoNoGoView({ task, onResult }: ViewProps<GoNoGoTask>) {
 }
 
 /* ======================= Tracing (Pointer Events, canvas) ======================= */
+const GLYPH_FONT = "'Andika','Comic Sans MS','Segoe Print',system-ui,sans-serif";
 export function TraceView({ task, onResult }: ViewProps<TraceTask>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -378,20 +380,38 @@ export function TraceView({ task, onResult }: ViewProps<TraceTask>) {
   };
   const up = () => { drawing.current = false; };
   const clear = () => { pts.current = []; redraw(); };
+  const tries = useRef(0);
+  /** Vorlage als Raster-Maske: dasselbe Band bzw. derselbe Buchstabe, wie er angezeigt wird. */
+  const buildMask = (): TraceMask | null => {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    if (!g) return null;
+    g.fillStyle = '#000'; g.strokeStyle = '#000'; g.lineCap = 'round'; g.lineJoin = 'round';
+    if (task.path) { g.lineWidth = 22; g.stroke(new Path2D(task.path)); }
+    else if (task.glyph) { g.font = `190px ${GLYPH_FONT}`; g.textAlign = 'center'; g.fillText(task.glyph, 150, 170); g.lineWidth = 3; g.strokeText(task.glyph, 150, 170); }
+    else return null;
+    const img = g.getImageData(0, 0, W, H).data;
+    const data = new Uint8Array(W * H);
+    let on = 0;
+    for (let i = 0; i < data.length; i++) if (img[i * 4 + 3] > 100) { data[i] = 1; on++; }
+    return on > 50 ? { w: W, h: H, data } : null;
+  };
   const finish = () => {
     const drawn = pts.current.filter((p) => p[0] >= 0);
     if (drawn.length < 5) { void audio.speak('Fahr zuerst mit dem Finger die Linie nach.'); return; }
-    const path = pathRef.current;
-    if (!path || !task.path) { onResult('independent'); return; }
-    const len = path.getTotalLength();
-    let hit = 0; const N = 60;
-    for (let i = 0; i <= N; i++) {
-      const q = path.getPointAtLength((len * i) / N);
-      if (drawn.some(([x, y]) => (x - q.x) ** 2 + (y - q.y) ** 2 < 18 * 18)) hit++;
+    const mask = buildMask();
+    if (!mask) { onResult('independent'); return; } // sehr alte Browser ohne Canvas: nicht bewerten
+    const score = scoreTrace(mask, pts.current);
+    if (score.outcome) { onResult(score.outcome); return; }
+    tries.current++;
+    if (tries.current >= 3) { onResult('notyet'); return; } // nicht endlos probieren lassen
+    if (score.tip === 'closer') {
+      void audio.speak('Da bist du oft neben der lila Spur gefahren. Probier es noch einmal ganz langsam, immer auf der Spur.');
+      clear();
+    } else {
+      void audio.speak('Schon gut! Fahr die Spur noch bis zum Ende nach.');
     }
-    const cov = hit / (N + 1);
-    if (cov < 0.5) { void audio.speak('Versuch, ganz nah an der Linie zu bleiben. Fahr noch ein Stück weiter.'); return; }
-    onResult(cov >= 0.8 ? 'independent' : 'helped');
   };
   const start = task.path ? task.path.match(/M\s*([\d.]+)[ ,]([\d.]+)/) : null;
   return (
@@ -405,7 +425,7 @@ export function TraceView({ task, onResult }: ViewProps<TraceTask>) {
               {start && <circle cx={+start[1]} cy={+start[2]} r={9} fill="#4caf6e" />}
             </>
           ) : (
-            <text x={150} y={170} textAnchor="middle" fontSize={190} fontFamily="'Andika','Comic Sans MS','Segoe Print',system-ui,sans-serif" fill="#efe8fa" stroke="#9b84c9" strokeWidth={3} strokeDasharray="7 7">{task.glyph}</text>
+            <text x={150} y={170} textAnchor="middle" fontSize={190} fontFamily={GLYPH_FONT} fill="#efe8fa" stroke="#9b84c9" strokeWidth={3} strokeDasharray="7 7">{task.glyph}</text>
           )}
         </svg>
         <canvas ref={canvas} className="trace-canvas" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} aria-label="Zeichenfläche" />

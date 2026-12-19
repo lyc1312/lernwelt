@@ -1,6 +1,10 @@
 # Projektstatus
 
-**Version 0.2.1 · Stand: 19.12.2026 · Commit siehe `git log`**
+**Version 0.2.2 · Stand: 19.12.2026 · Commit siehe `git log`**
+
+## Neu in Version 0.2.2 (19.12.2026)
+- **Nachspuren wird echt bewertet** (`src/core/trace.ts`): Spur muss weitgehend abgefahren sein (Abdeckung) **und** das Gezeichnete muss großteils auf der Spur liegen (Genauigkeit). Wildes Kritzeln zählt nicht mehr. Freundlicher Tipp statt Lob; nach 3 Versuchen „Das war knifflig“ statt endlosem Wiederholen. Gilt für Schwungübungen und Zahlen & Buchstaben (Vorlage als Maske aus derselben Schrift). Schreibrichtung wird weiterhin nicht geprüft. Nachspuren von Buchstaben/Zahlen im Browser noch nicht automatisch getestet (nur Schwungübungen).
+- **Bewegungspause läuft automatisch:** vorlesen → Zeit zum Mitmachen (ruhiger Balken) → nächster Schritt. Anhalten/Weiter und „Nochmal hören“ jederzeit; am Ende „Fertig“ oder „Noch einmal“.
 
 ## Neu in Version 0.2.1 (19.12.2026)
 - **Zahlen vorlesen:** Jede Zahlen-Antwortkarte hat einen Lautsprecher, der nur die Zahl vorliest („drei“) – verrät nie die Lösung. Automatisch für alle Aufgaben mit Zahlenkarten (`choice()` in `src/content/helpers.ts`), Test in `tests/generators.test.ts`.
