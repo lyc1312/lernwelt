@@ -53,14 +53,28 @@ function layoutPositions(n: number, layout: string, seed = 1): [number, number][
   return pts;
 }
 
+/** Compact, almost square arrangement for things lying on a round plate (big enough to count). */
+function platePositions(n: number): { pts: [number, number][]; cols: number; rows: number } {
+  const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const pts: [number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    const row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
+    const c = i % cols;
+    pts.push([(c + 0.5 + (cols - inRow) / 2) / cols, (row + 0.5) / rows]); // last row centred
+  }
+  return { pts, cols, rows };
+}
+
 function Group({ v }: { v: Extract<Visual, { t: 'group' }> }) {
   const n = v.n;
-  const W = v.layout === 'wide' ? 300 : v.layout === 'tight' ? 120 : 200;
+  const plate = v.layout === 'plate';
+  const W = v.layout === 'wide' ? 300 : v.layout === 'tight' || plate ? 120 : 200;
   const H = 120;
-  const pts = layoutPositions(n, v.layout ?? 'grid', v.seed);
-  const cols = n <= 3 ? n : n <= 4 ? 2 : n <= 9 ? 3 : n <= 12 ? 4 : 5;
-  const rows = Math.ceil(n / cols);
-  const cell = Math.min(W / cols, H / rows) * (v.layout === 'tight' ? 0.85 : 0.8);
+  const pl = plate ? platePositions(n) : null;
+  const pts = pl ? pl.pts : layoutPositions(n, v.layout ?? 'grid', v.seed);
+  const cols = pl ? pl.cols : n <= 3 ? n : n <= 4 ? 2 : n <= 9 ? 3 : n <= 12 ? 4 : 5;
+  const rows = pl ? pl.rows : Math.ceil(n / cols);
+  const cell = Math.min(W / cols, H / rows) * (plate ? 0.95 : v.layout === 'tight' ? 0.85 : 0.8);
   const p = PICS[v.name];
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="vis-svg" role="img" aria-label={`${n} ${n === 1 ? p?.word : p?.plural}`}>
@@ -233,12 +247,12 @@ export const VisualView = memo(function VisualView({ v }: { v: Visual }) {
     case 'dots': return <Dots v={v} />;
     case 'tens': return <Tens v={v} />;
     case 'num': return <span className="vis-num">{v.value}</span>;
-    case 'text': return <span className={v.big ? 'vis-text big' : 'vis-text'}>{v.text}</span>;
+    case 'text': return <span className={`vis-text${v.big ? ' big' : ''}${[...v.text].length <= 2 ? ' glyph' : ''}`}>{v.text}</span>;
     case 'row':
       return <div className="vis-row">{v.items.map((it, i) => <div key={i} className={it ? (it.t === 'group' && v.items.filter((x) => x?.t === 'group').length > 2 ? 'vis-cell plate' : 'vis-cell') : 'vis-cell empty'}>{it ? <VisualView v={it} /> : <span className="q">?</span>}</div>)}</div>;
     case 'matrix':
       return (
-        <div className="vis-matrix" style={{ gridTemplateColumns: `repeat(${v.cols}, 1fr)` }}>
+        <div className="vis-matrix" style={{ gridTemplateColumns: `repeat(${v.cols}, minmax(0, 1fr))`, ['--rows' as string]: Math.ceil(v.cells.length / v.cols) }}>
           {v.cells.map((it, i) => <div key={i} className={it ? 'vis-cell' : 'vis-cell empty'}>{it ? <VisualView v={it} /> : <span className="q">?</span>}</div>)}
         </div>
       );

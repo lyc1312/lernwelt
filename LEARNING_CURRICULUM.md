@@ -1,6 +1,6 @@
 # Lerncurriculum (automatisch aus dem Code erzeugt)
 
-Stufen: 1 Entdecken (~4 J.) · 2 Verstehen (~5) · 3 Anwenden (~6) · 4 Kombinieren (~7) · 5 Knobeln (~8+). Altersangaben sind nur grobe Orientierung, keine Normen. Jeder Bereich hat seine eigene Stufe.
+Stufen: 1 Entdecken (~4 J.) · 2 Verstehen (~5) · 3 Anwenden (~6) · 4 Kombinieren (~7) · 5 Rätseln (~8+). Altersangaben sind nur grobe Orientierung, keine Normen. Jeder Bereich hat seine eigene Stufe.
 
 ## Zahlenwelt
 
@@ -85,13 +85,13 @@ Stufen: 1 Entdecken (~4 J.) · 2 Verstehen (~5) · 3 Anwenden (~6) · 4 Kombinie
 | Gefühle erkennen | Emotionale Kompetenz | Gefühle an Gesichtern und in Situationen erkennen und benennen. Mehrere Antworten können passen. | 1, 2, 3, 4 | Emotionsdarstellungen und Situationen pädagogisch prüfen lassen. |
 | Über Gefühle reden | Gefühle ausdrücken, Selbstregulation | Über eigene Gefühle und hilfreiche Strategien sprechen. | 3, 4, 5 | – |
 
-## Knobelwelt
+## Rätselwelt
 
 | Spiel | Förderdimension | Lernziel | Stufen | Fachliche Prüfung |
 |---|---|---|---|---|
 | Pfeil-Programm | Algorithmisches Denken, Planung | Mit Richtungspfeilen einen Weg planen – wie ein kleines Programm. | 1, 2, 3, 4, 5 | – |
 | Zahlen-Detektiv | Deduktives Denken, Zahlenverständnis | Aus mehreren Hinweisen die eine passende Zahl erschließen. | 1, 2, 3, 4, 5 | – |
-| Knifflige Matrizen | Abstraktes Denken, mehrere Regeln | 3×3-Matrizen mit zwei, drei Regeln und Drehungen. | 1, 2, 3, 4, 5 | – |
+| Knifflige Bilder-Rätsel | Abstraktes Denken, mehrere Regeln | 3×3-Bilder-Rätsel mit zwei, drei Regeln und Drehungen. | 1, 2, 3, 4, 5 | – |
 
 Gesamt: 36 Spiele in 11 Welten, 172 Spiel-Stufen-Kombinationen.
 

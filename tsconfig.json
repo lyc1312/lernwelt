@@ -4,7 +4,7 @@
     "moduleResolution": "bundler", "jsx": "react-jsx", "strict": true, "noEmit": true,
     "skipLibCheck": true, "isolatedModules": true, "resolveJsonModule": true,
     "noUnusedLocals": true, "noFallthroughCasesInSwitch": true,
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals", "node"]
   },
   "include": ["src", "tests", "vite.config.ts"]
 }

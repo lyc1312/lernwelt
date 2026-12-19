@@ -2,3 +2,5 @@ node_modules
 dist
 dist-single
 privat/
+test-results
+playwright-report

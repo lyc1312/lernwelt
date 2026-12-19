@@ -1,5 +1,5 @@
 /* Lernwelt service worker – offline app shell. No analytics, no external requests. */
-const VERSION = 'lernwelt-v0.1.0';
+const VERSION = 'lernwelt-v0.2.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

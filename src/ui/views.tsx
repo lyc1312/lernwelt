@@ -61,22 +61,42 @@ export function ChoiceView({ task, hint, onResult, playStimulus, stimPlayed }: V
 
   const n = task.options.length;
   const cols = n <= 2 ? 2 : n === 3 ? 3 : n === 4 ? (task.bigOptions ? 2 : 4) : n <= 6 ? 3 : n <= 9 ? 3 : n <= 12 ? 4 : n <= 16 ? 4 : 5;
+  const wide = task.stimulus?.t === 'row' && task.stimulus.items.length > 5;
+  const side = !!task.stimulus && !wide || (!task.stimulus && !!task.audio);
+  // Landscape phones (low height): answers sit beside the picture, so rows must be few.
+  const rows = side ? (n <= 3 ? 1 : n <= 6 ? 2 : n <= 12 ? 3 : 4) : wide ? 1 : (n <= 6 ? 1 : n <= 12 ? 2 : 3);
+  const lcols = Math.ceil(n / rows);
+  const layout = side ? 'lay-side' : wide ? 'lay-stack' : 'lay-full';
+  const words = task.options.every((o) => o.t === 'text') && task.options.some((o) => o.t === 'text' && o.text.length > 1);
   return (
-    <div className="choice">
-      {task.stimulus && <div className={`stimulus ${task.stimulus.t === 'row' && task.stimulus.items.length > 5 ? 'wide' : ''} ${task.stimulus.t === 'matrix' ? 'auto' : ''}`}><VisualView v={task.stimulus} /></div>}
+    <div className={`choice ${layout} ${task.audio ? 'has-listen' : ''} ${n >= 7 ? 'many' : ''}`} style={{ ['--lcols' as string]: lcols, ['--lrows' as string]: rows }}>
+      {task.stimulus && <div className={`stimulus ${wide ? 'wide' : ''} ${task.stimulus.t === 'matrix' ? 'auto' : ''}`}><VisualView v={task.stimulus} /></div>}
       {task.audio && (
         <button className="btn listen" onClick={async () => { await playStimulus(); setAudioReady(true); }}>
           <Icon name="speaker" /> {task.audio.a === 'tones' ? 'Töne anhören' : 'Wort anhören'}
         </button>
       )}
-      <div className={`options cols-${cols} ${task.bigOptions ? 'big' : ''} ${n > 9 ? 'dense' : ''}`} role="group" aria-label="Antworten">
-        {task.options.map((v, i) => (
-          <button key={i} type="button"
-            className={`option ${found.includes(i) ? 'right' : ''} ${shake === i ? 'shake' : ''} ${dimmed.includes(i) ? 'dim' : ''} ${reveal && task.correct.includes(i) ? 'reveal' : ''}`}
-            onClick={() => tap(i)} disabled={!audioReady} aria-label={task.optionLabels?.[i] || `Antwort ${i + 1}`}>
-            <VisualView v={v} />
-          </button>
-        ))}
+      <div className={`options cols-${cols} ${task.bigOptions ? 'big' : ''} ${n > 9 ? 'dense' : ''} ${words ? 'words' : ''}`} role="group" aria-label="Antworten">
+        {task.options.map((v, i) => {
+          const btn = (
+            <button key={i} type="button"
+              className={`option ${found.includes(i) ? 'right' : ''} ${shake === i ? 'shake' : ''} ${dimmed.includes(i) ? 'dim' : ''} ${reveal && task.correct.includes(i) ? 'reveal' : ''}`}
+              onClick={() => tap(i)} disabled={!audioReady} aria-label={task.optionLabels?.[i] || `Antwort ${i + 1}`}>
+              <VisualView v={v} />
+            </button>
+          );
+          const say = task.optionSpeech?.[i];
+          if (!say) return btn;
+          // Separate speaker button below the card: only reads the name, never counts as an answer.
+          return (
+            <div key={i} className="option-wrap">
+              {btn}
+              <button type="button" className="opt-speaker" aria-label={`${say} anhören`} title="Anhören" onClick={() => void audio.speak(say)}>
+                <Icon name="speaker" size={26} />
+              </button>
+            </div>
+          );
+        })}
       </div>
       {task.multi && <p className="multi-count" aria-live="polite">{found.length} von {task.correct.length} gefunden</p>}
       {!audioReady && <p className="hint-line">Hör dir zuerst die Töne an.</p>}

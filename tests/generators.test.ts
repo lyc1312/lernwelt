@@ -5,6 +5,8 @@ import type { ChoiceTask, Level, Visual } from '../src/core/types';
 import { makeMatrix, makePattern } from '../src/content/logik';
 import { bfs, randomPoly, rotations } from '../src/content/weitere';
 import { PICS } from '../src/art/pictures';
+import { CONFUSE, L1, L2 } from '../src/content/weitere';
+import { LETTER_NAMES, letterName, letterWithCase } from '../src/content/letters';
 
 const SEEDS = 150;
 const key = (v: Visual) => JSON.stringify(v);
@@ -176,6 +178,52 @@ describe('picture library', () => {
       expect(p.word, k).toBeTruthy(); expect(p.plural, k).toBeTruthy(); expect(p.cue, k).toBeTruthy();
       expect(p.split.split('-').length, `${k} syllables`).toBe(p.syllables);
       expect(p.split.replace(/-/g, '').toLowerCase(), k).toBe(p.word.toLowerCase());
+    }
+  });
+});
+
+describe('letter names (Buchstabenwelt) – names only, never isolated letters or sounds', () => {
+  const SINGLE = /(^|[\s„"(])[A-Za-zÄÖÜäöüß](?=$|[\s.,!?“")])/;
+  const letterGames = ['buchstaben.grossklein', 'buchstaben.gleich', 'schreiben.zeichen'];
+
+  it('every letter used in the app has an entry in the name table', () => {
+    const used = new Set<string>([...L1, ...L2, ...Object.keys(CONFUSE), ...Object.values(CONFUSE).flat()]);
+    for (const id of letterGames) {
+      const a = ACTIVITIES.find((x) => x.id === id)!;
+      for (const level of a.levels) for (let s = 1; s <= 200; s++) {
+        const t = a.generate(level as Level, makeRng(s));
+        if (t.kind === 'trace' && t.glyph && /\p{L}/u.test(t.glyph)) used.add(t.glyph);
+        if (t.kind === 'choice') for (const v of [t.stimulus, ...t.options]) if (v?.t === 'text' && /^\p{L}$/u.test(v.text)) used.add(v.text);
+      }
+    }
+    expect(used.size).toBeGreaterThan(20);
+    for (const ch of used) expect(LETTER_NAMES[ch === 'ß' ? 'ß' : ch.toUpperCase()], ch).toBeTruthy();
+  });
+
+  it('the table covers the whole alphabet plus Ä, Ö, Ü, ß with the agreed names', () => {
+    expect(Object.keys(LETTER_NAMES)).toHaveLength(30);
+    expect(LETTER_NAMES.B).toBe('Be'); expect(LETTER_NAMES.V).toBe('Vau'); expect(LETTER_NAMES.Q).toBe('Ku'); expect(LETTER_NAMES.ß).toBe('Eszett');
+    expect(letterWithCase('B')).toBe('großes Be'); expect(letterWithCase('b')).toBe('kleines Be');
+    expect(() => letterName('1')).toThrow();
+  });
+
+  it('letter tasks speak names: prompt, answer cards and feedback never contain a single bare letter', () => {
+    for (const id of ['buchstaben.grossklein', 'buchstaben.gleich']) {
+      const a = ACTIVITIES.find((x) => x.id === id)!;
+      for (const level of a.levels) for (let s = 1; s <= 200; s++) {
+        const t = a.generate(level as Level, makeRng(s)) as ChoiceTask;
+        expect(t.optionSpeech, id).toHaveLength(t.options.length);
+        for (const txt of [t.prompt, t.okText ?? "", t.explain ?? "", ...(t.optionSpeech ?? [])]) {
+          // a single character is only allowed where it IS the name from the table (A, E, I, O, U, Ä, Ö, Ü)
+          const bare = [...txt.matchAll(new RegExp(SINGLE, "g"))].map((m) => m[0].trim().replace(/^[„"(]/, ""));
+          bare.forEach((b) => expect(Object.values(LETTER_NAMES), `${id}: ${txt}`).toContain(b));
+        }
+        const target = t.options[t.correct[0]] as Extract<Visual, { t: 'text' }>;
+        expect(t.okText, id).toContain(letterName(target.text));
+        expect(t.optionSpeech![t.correct[0]]).toContain(letterName(target.text));
+        // speaker labels differ per card, so listening can never be confused with another card
+        expect(new Set(t.optionSpeech).size).toBe(t.options.length);
+      }
     }
   });
 });

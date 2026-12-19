@@ -112,7 +112,7 @@ function WorldScreen({ id, go }: { id: WorldId; go: (s: Screen) => void }) {
         <h2>{w.title}</h2>
         <button className="icon-btn speaker" aria-label="Vorlesen" onClick={() => audio.speak(`${w.spoken}. Tippe auf ein Spiel. Mit den Punkten darunter kannst du leichter oder schwieriger wählen.`)}><Icon name="speaker" /></button>
       </header>
-      {id === 'knobeln' && <p className="world-note">Die Knobelwelt ist für alle offen. Probier ruhig die schweren Stufen aus – Fehler sind hier ganz normal.</p>}
+      {id === 'knobeln' && <p className="world-note">Die Rätselwelt ist für alle offen. Probier ruhig die schweren Stufen aus – Fehler sind hier ganz normal.</p>}
       <div className="act-list">
         {acts.map((a) => {
           const s = st.skills[a.id] ?? skillOf(a.id, a.levels);

@@ -3,15 +3,16 @@ import type { Activity, ArrowTask, ColorKind, Emotion, Level, OpenTask, TraceTas
 import { PICS, PIC_NAMES } from '../art/pictures';
 import { EMO_WORD } from '../art/Visual';
 import { COLORS_K, choice, numberOptions, withCorrect } from './helpers';
-import { knobelMatrizen } from './logik';
+import { raetselMatrizen } from './logik';
+import { letterName, letterWithCase } from './letters';
 
 const ALL: Level[] = [1, 2, 3, 4, 5];
 const NOUNS = PIC_NAMES.filter((n) => n !== 'kiste');
 
-/* ===================== Buchstabenwelt (no isolated phonemes!) ===================== */
-const L1 = ['A', 'O', 'M', 'S', 'T', 'E', 'I', 'L'];
-const L2 = [...L1, 'N', 'R', 'U', 'H', 'D', 'B', 'F', 'K', 'W', 'Z', 'P', 'G'];
-const CONFUSE: Record<string, string[]> = { b: ['d', 'p', 'q'], d: ['b', 'q', 'p'], p: ['q', 'b', 'd'], n: ['u', 'm', 'h'], u: ['n', 'v', 'w'], m: ['n', 'w', 'u'], e: ['a', 'o', 'c'], h: ['n', 'k', 'b'] };
+/* ===================== Buchstabenwelt (no isolated phonemes! letter NAMES only, from letters.ts) ===================== */
+export const L1 = ['A', 'O', 'M', 'S', 'T', 'E', 'I', 'L'];
+export const L2 = [...L1, 'N', 'R', 'U', 'H', 'D', 'B', 'F', 'K', 'W', 'Z', 'P', 'G'];
+export const CONFUSE: Record<string, string[]> = { b: ['d', 'p', 'q'], d: ['b', 'q', 'p'], p: ['q', 'b', 'd'], n: ['u', 'm', 'h'], u: ['n', 'v', 'w'], m: ['n', 'w', 'u'], e: ['a', 'o', 'c'], h: ['n', 'k', 'b'] };
 
 const grossklein: Activity = {
   id: 'buchstaben.grossklein', world: 'buchstaben', title: 'Groß und klein', dimension: 'Buchstabenkenntnis (visuell)',
@@ -27,8 +28,19 @@ const grossklein: Activity = {
       up = pick(r, level === 1 ? L1 : L2);
       dis = sample(r, (level === 1 ? L1 : L2).filter((x) => x !== up), level === 1 ? 2 : 3).map((x) => x.toLowerCase());
     }
-    const w = withCorrect(r, { t: 'text', text: up.toLowerCase(), big: true }, dis.map((d) => ({ t: 'text', text: d, big: true } as Visual)));
-    return choice({ prompt: 'Welcher kleine Buchstabe gehört zu diesem großen Buchstaben?', promptText: 'Welcher kleine Buchstabe passt?', stimulus: { t: 'text', text: up, big: true }, ...w, explain: `Groß ${up}, klein ${up.toLowerCase()}.`, parentNote: 'Hier werden keine Laute vorgesprochen. Lautaufnahmen folgen erst nach fachlicher Prüfung.' });
+    const low = up.toLowerCase();
+    const letters = shuffle(r, [low, ...dis]);
+    const speech = letters.map(letterWithCase);
+    const name = letterName(up);
+    return choice({
+      prompt: `Das ist ein großes ${name}. Welcher kleine Buchstabe gehört dazu?`, promptText: 'Welcher kleine Buchstabe passt?',
+      stimulus: { t: 'text', text: up, big: true },
+      options: letters.map((x) => ({ t: 'text', text: x, big: true } as Visual)), correct: [letters.indexOf(low)],
+      optionLabels: speech, optionSpeech: speech,
+      okText: `Richtig, das ist das kleine ${name}.`,
+      explain: `Das große ${name} und das kleine ${name} gehören zusammen.`,
+      parentNote: 'Vorgelesen wird nur der Buchstabenname (z. B. „Be“), nie der Laut. Lautaufnahmen folgen erst nach fachlicher Prüfung.',
+    });
   },
 };
 
@@ -40,8 +52,18 @@ const gleich: Activity = {
     let t: string, dis: string[];
     if (level >= 3) { t = pick(r, Object.keys(CONFUSE)); dis = CONFUSE[t].slice(0, level === 3 ? 2 : 3); }
     else { t = pick(r, L2); dis = sample(r, L2.filter((x) => x !== t), level === 1 ? 2 : 3); }
-    const w = withCorrect(r, { t: 'text', text: t, big: true }, dis.map((d) => ({ t: 'text', text: d, big: true } as Visual)));
-    return choice({ prompt: 'Finde genau den gleichen Buchstaben.', stimulus: { t: 'text', text: t, big: true }, ...w, explain: 'Schau, wo der Bauch und der Strich sind.' });
+    const letters = shuffle(r, [t, ...dis]);
+    const speech = letters.map(letterName);
+    const name = letterName(t);
+    return choice({
+      prompt: `Das ist ein ${name}. Finde genau den gleichen Buchstaben.`, promptText: 'Finde genau den gleichen Buchstaben.',
+      stimulus: { t: 'text', text: t, big: true },
+      options: letters.map((x) => ({ t: 'text', text: x, big: true } as Visual)), correct: [letters.indexOf(t)],
+      optionLabels: speech, optionSpeech: speech,
+      okText: `Richtig, das ist das ${name}.`,
+      explain: `Das ist das ${name}. Schau, wo der Bauch und der Strich sind.`,
+      parentNote: 'Vorgelesen wird nur der Buchstabenname (z. B. „Be“), nie der Laut.',
+    });
   },
 };
 
@@ -184,7 +206,7 @@ const wieviele: Activity = {
 /* ===================== Schreibwerkstatt ===================== */
 const PATHS: { name: string; d: string; lvl: Level }[] = [
   { name: 'Linie', d: 'M30 100 L270 100', lvl: 1 },
-  { name: 'Treppe', d: 'M30 160 L30 120 L90 120 L90 80 L150 80 L150 40 L210 40', lvl: 1 },
+  { name: 'Stiege', d: 'M30 160 L30 120 L90 120 L90 80 L150 80 L150 40 L210 40', lvl: 1 },
   { name: 'Welle', d: 'M20 100 Q50 40 80 100 T140 100 T200 100 T260 100', lvl: 2 },
   { name: 'Zickzack', d: 'M20 140 L60 60 L100 140 L140 60 L180 140 L220 60 L260 140', lvl: 2 },
   { name: 'Girlande', d: 'M20 70 Q50 150 80 70 Q110 150 140 70 Q170 150 200 70 Q230 150 260 70', lvl: 3 },
@@ -257,7 +279,7 @@ const gefuehlReden: Activity = {
   },
 };
 
-/* ===================== Knobelwelt (always open, no locks) ===================== */
+/* ===================== Rätselwelt (always open, no locks) ===================== */
 const DIRS: Record<string, [number, number]> = { hoch: [0, -1], runter: [0, 1], links: [-1, 0], rechts: [1, 0] };
 export function bfs(size: number, start: Cell, goal: Cell, walls: Cell[]): number {
   const wall = new Set(walls.map((w) => w.join(',')));
@@ -349,4 +371,4 @@ export const BILDER = [schatten, drehen];
 export const GERAEUSCHE = [hochtief, langkurz, wieviele];
 export const SCHREIBEN = [schwung, zeichen];
 export const GEFUEHLE = [gesichter, gefuehlReden];
-export const KNOBELN = [pfeile, zahlenraetsel, knobelMatrizen];
+export const RAETSEL = [pfeile, zahlenraetsel, raetselMatrizen];

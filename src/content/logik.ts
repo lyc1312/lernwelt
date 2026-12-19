@@ -78,7 +78,7 @@ const muster: Activity = {
   },
 };
 
-/* ---------- Matrizen (difficulty 1..7; Logikwelt 1–5, Knobelwelt 3–7) ---------- */
+/* ---------- Matrizen (difficulty 1..7; Logikwelt 1–5, Rätselwelt 3–7) ---------- */
 export function makeMatrix(diff: number, r: Rng) {
   if (diff <= 3) {
     // 2x2: rows change attribute A, columns change attribute B
@@ -137,9 +137,9 @@ const matrizen: Activity = {
   icon: { t: 'matrix', cols: 2, cells: [sh('kreis', 'rot'), sh('kreis', 'blau'), sh('quadrat', 'rot'), null] }, levels: ALL,
   generate: (level, r) => matrixTask(level, r),
 };
-export const knobelMatrizen: Activity = {
-  id: 'knobeln.matrizen', world: 'knobeln', title: 'Knifflige Matrizen', dimension: 'Abstraktes Denken, mehrere Regeln',
-  goal: '3×3-Matrizen mit zwei, drei Regeln und Drehungen.',
+export const raetselMatrizen: Activity = {
+  id: 'knobeln.matrizen', world: 'knobeln', title: 'Knifflige Bilder-Rätsel', dimension: 'Abstraktes Denken, mehrere Regeln',
+  goal: '3×3-Bilder-Rätsel mit zwei, drei Regeln und Drehungen.',
   icon: { t: 'matrix', cols: 3, cells: [sh('stern', 'gelb'), sh('herz', 'rot'), sh('raute', 'blau'), sh('herz', 'blau'), sh('raute', 'gelb'), sh('stern', 'rot'), sh('raute', 'rot'), sh('stern', 'blau'), null] },
   levels: ALL, generate: (level, r) => matrixTask(Math.min(7, level + 2), r),
 };

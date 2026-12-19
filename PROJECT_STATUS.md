@@ -1,6 +1,13 @@
 # Projektstatus
 
-**Version 0.1 · Stand: 12.12.2026 · Commit siehe `git log`**
+**Version 0.2 · Stand: 19.12.2026 · Commit siehe `git log`**
+
+## Neu in Version 0.2 (19.12.2026)
+- **Österreichisches Standarddeutsch** verbindlich: Wortliste `OESTERREICHISCH.md` („nicht verwenden → stattdessen“), automatischer Test `tests/austrian.test.ts` prüft alle Texte. Ersetzt: Anlaut-Hinweiswort beim Stern „Stuhl“ → „Stein“, Schwungübung „Treppe“ → „Stiege“, „Kleiderschrank“ → „Kleiderkasten“.
+- **Knobelwelt heißt Rätselwelt**, „Knifflige Matrizen“ → „Knifflige Bilder-Rätsel“, Stufe 5 „Knobeln“ → „Rätseln“. Interne Kennung `knobeln` bleibt (Lernfortschritt bleibt erhalten).
+- **Buchstabennamen vorlesen** („Gleicher Buchstabe“, „Groß und klein“): feste Tabelle `src/content/letters.ts` (A, Be, Ze … Eszett; „großes Be“/„kleines Be“), Lautsprecher (48 px) auf jeder Antwortkarte, zählt nicht als Antwort; Rückmeldung „Richtig, das ist das Be.“ Einzellaute bleiben gesperrt. Hörprüfung der Namen auf Zielgeräten **ausstehend**.
+- **Dauerhafte Prüfung:** `npm run check` (Typprüfung, 209 Unit-Tests, Build, Playwright-End-to-End in Chromium/Firefox/WebKit × 5 Bildschirmgrößen, Übersichtsbilder). Viele Layoutfehler gefunden und behoben – v. a. Querformat-Handy (siehe `TEST_REPORT.md`).
+- ⚠ **Firefox konnte auf dem Entwicklungsrechner nicht geprüft werden** (Windows-Vorabversion startet Playwright-Firefox nicht); wird automatisch übersprungen, mit Warnung.
 
 ## Fertig und funktionsfähig
 - **11 Lernwelten mit 36 Spielen**, je mit eigenen Stufen (172 Spiel-Stufen-Kombinationen), alle Aufgaben prozedural erzeugt und automatisch auf Lösbarkeit/Eindeutigkeit geprüft. Übersicht: `LEARNING_CURRICULUM.md`.
@@ -12,7 +19,7 @@
 - **Arbeitsblätter:** 7 Arten × 5 Stufen × beliebig viele Varianten, A4, druckfreundlich, optionale Lösungsseite.
 - **Lernreise** (ca. 15 Min.: Sprache → Zahlen → Bewegungspause → Logik/Gedächtnis/Konzentration), **Bewegungspausen** (6 Übungen), Pause jederzeit, Überspringen ohne Folgen.
 - **PWA:** Manifest, Icons, Service Worker (Offline-App-Shell, versionierte Caches); Einzeldatei-Build für einfaches Teilen.
-- **200 automatisierte Tests** (alle bestanden), Lighthouse auf Startseite (siehe `PERFORMANCE_REPORT.md`).
+- **209 automatisierte Tests + 130 End-to-End-Prüfungen** (alle bestanden; Firefox nicht geprüft), Lighthouse auf Startseite (siehe `PERFORMANCE_REPORT.md`).
 
 ## Noch offen (ehrlich)
 - **Aufgabenbibliothek:** Statt 500 handverfasster Grundaufgaben gibt es derzeit 36 Generatoren mit validierten Varianten plus kuratierte Inhalte (28 Bilder mit Wortdaten, 7 Szenen, 6 Gefühlssituationen, 8 Schwungpfade …). Ziel ≥500 ist **nicht** erreicht.
@@ -32,7 +39,8 @@
 ## Bekannte Fehler / Einschränkungen
 - Sprachausgabe hängt von installierten Gerätestimmen ab; ohne deutsche Stimme bleibt die App stumm (Hinweis im Elternbereich).
 - Go/No-Go ist zeitbasiert (großzügig, ohne Wertung) – mit Fachperson abstimmen.
-- Auf sehr kleinen Handys (320 px) müssen 3×3-Matrizen teils gescrollt werden.
+- Auf sehr kleinen Handys (320 px, nicht automatisch geprüft) müssen 3×3-Bilder-Rätsel evtl. gescrollt werden.
+- Firefox-Prüfung auf einem anderen Gerät nachholen.
 
 ## Durchgeführte Tests
 Siehe `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEVICE_COMPATIBILITY_REPORT.md`, `AUDIO_TEST_REPORT.md`. **Keine Tests auf echten Geräten** bisher.
@@ -41,7 +49,8 @@ Siehe `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `DEVICE_COMPATIBILITY_REPORT.md
 1. Logopädie: Bildbenennung, Anlaut-Hinweiswörter, Satzmodelle, Silbentrennung, Aufbau der Hilfen.
 2. Kinderpsychologie/Pädagogik: Gefühlsgesichter und Situationen, Go/No-Go-Einsatz, Rückmeldetexte.
 3. Mathematikdidaktik: Stufenzuordnung, Darstellungen (Zehnerfeld, Zehnerstäbe).
-4. Hörprüfung aller Sprachsynthese-Wörter auf Zielgeräten.
+4. Hörprüfung aller Sprachsynthese-Wörter auf Zielgeräten – inkl. Buchstabennamen („Be“, „Ypsilon“, „Eszett“, „großes A“ …).
+5. Österreichisches Deutsch: Wortliste `OESTERREICHISCH.md` gegenlesen lassen.
 
 ## Nächste Schritte
 Etappe 2 im `DEVELOPMENT_PLAN.md`: echte Geräte testen, dann Sprachwelt ausbauen.

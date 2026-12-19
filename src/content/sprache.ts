@@ -19,7 +19,7 @@ const benennen: Activity = {
       const word = CATEGORY_WORD[cat].plural;
       return {
         kind: 'open', prompt: `Nenne drei ${word}, die du kennst.`, stimulus: { t: 'text', text: word, big: true },
-        scaffolds: [`Denk an ${cat === 'tier' ? 'den Bauernhof oder den Zoo' : cat === 'obst' ? 'den Obstkorb' : cat === 'himmel' ? 'den Tag und die Nacht' : 'deinen Kleiderschrank'}.`, `Zum Beispiel: ${PICS[ex[0]].word}. Fällt dir noch etwas ein?`],
+        scaffolds: [`Denk an ${cat === 'tier' ? 'den Bauernhof oder den Zoo' : cat === 'obst' ? 'den Obstkorb' : cat === 'himmel' ? 'den Tag und die Nacht' : 'deinen Kleiderkasten'}.`, `Zum Beispiel: ${PICS[ex[0]].word}. Fällt dir noch etwas ein?`],
         model: `${word} sind zum Beispiel: ${ex.map((n) => PICS[n].word).join(', ')}.`,
         parentNote: 'Alle passenden Antworten zählen – auch Wörter, die nicht in der App vorkommen.',
       };

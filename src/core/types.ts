@@ -2,7 +2,7 @@ import type { Rng } from './rng';
 
 export type Level = 1 | 2 | 3 | 4 | 5;
 export const LEVEL_NAMES: Record<Level, string> = {
-  1: 'Entdecken', 2: 'Verstehen', 3: 'Anwenden', 4: 'Kombinieren', 5: 'Knobeln',
+  1: 'Entdecken', 2: 'Verstehen', 3: 'Anwenden', 4: 'Kombinieren', 5: 'Rätseln',
 };
 
 export type ShapeKind = 'kreis' | 'quadrat' | 'dreieck' | 'stern' | 'herz' | 'raute';
@@ -12,7 +12,7 @@ export type SizeKind = 'klein' | 'mittel' | 'gross';
 /** Everything that can be drawn on a task screen. */
 export type Visual =
   | { t: 'pic'; name: string; color?: ColorKind; size?: SizeKind; sil?: boolean }
-  | { t: 'group'; name: string; n: number; layout?: 'grid' | 'scatter' | 'wide' | 'tight'; seed?: number }
+  | { t: 'group'; name: string; n: number; layout?: 'grid' | 'scatter' | 'wide' | 'tight' | 'plate'; seed?: number }
   | { t: 'shape'; shape: ShapeKind; color: ColorKind; size?: SizeKind; rot?: number; fill?: 'voll' | 'leer' }
   | { t: 'dots'; n: number; layout: 'dice' | 'frame5' | 'frame10' | 'scatter'; seed?: number }
   | { t: 'tens'; tens: number; ones: number }
@@ -58,6 +58,10 @@ export interface ChoiceTask extends BaseTask {
   anyOf?: boolean;
   /** Options become active only after the audio stimulus has been played completely. */
   waitForAudio?: boolean;
+  /** Text spoken by a small speaker button on each answer card (does NOT count as an answer). */
+  optionSpeech?: string[];
+  /** Specific feedback after a correct answer (instead of general praise), e.g. "Richtig, das ist das Be." */
+  okText?: string;
 }
 
 export interface OpenTask extends BaseTask {

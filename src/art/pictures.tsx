@@ -103,7 +103,7 @@ export const PICS: Record<string, PicInfo> = {
     draw: () => (<g {...s}><path d="M62 12 C40 14 24 32 24 52 C24 74 42 90 64 88 C46 80 38 66 38 50 C38 34 48 20 62 12Z" fill="#f7e08a" /></g>),
   },
   stern: {
-    word: 'Stern', article: 'der', plural: 'Sterne', cat: 'himmel', func: 'Man sieht ihn nachts am Himmel funkeln.', cue: 'Stuhl', syllables: 1, split: 'Stern',
+    word: 'Stern', article: 'der', plural: 'Sterne', cat: 'himmel', func: 'Man sieht ihn nachts am Himmel funkeln.', cue: 'Stein', syllables: 1, split: 'Stern',
     draw: () => (<g {...s}><path d="M50 10 L61 38 L90 39 L67 57 L75 86 L50 69 L25 86 L33 57 L10 39 L39 38 Z" fill="#f7cf3d" /></g>),
   },
   hund: {

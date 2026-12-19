@@ -9,7 +9,7 @@ Prioritäten (Masterprompt §49): 1 Sicherheit/Datenschutz · 2 fachliche Korrek
 | 3 | **Sprachwelt ausbauen:** Bildbibliothek auf ~120 Wörter (Kategorien aus §10), Verben-Szenen mit Personen (divers), Wer/Was/Wo/Wann/Wie/Warum-Fragen, Bildergeschichten 3/4/6 Bilder sortieren + erzählen, Grammatik (Artikel, Mehrzahl, Präpositionen) | offen |
 | 4 | **Audio-Aufnahmen:** Aufnahme-Workflow, Lautstärke-Normalisierung, Freigabe-Status im Manifest; danach Anlaut-, Endlaut-, Reim-, Lautsynthese-Aufgaben freischalten | offen (braucht Aufnahmen) |
 | 5 | **Zahlenwelt ausbauen:** Zahlenstrahl interaktiv, Zahlzerlegung, Uhrzeit, Euro-Münzen/Einkaufen, Größen & Lagebegriffe, Sachaufgaben | offen |
-| 6 | **Logik & Knobeln:** Labyrinthe, Symbol-Sudoku 4×4, Turm-Aufgaben (eigene Variante), Tangram, Logikgitter, Kombinatorik | offen |
+| 6 | **Logik & Rätsel:** Labyrinthe, Symbol-Sudoku 4×4, Turm-Aufgaben (eigene Variante), Tangram, Logikgitter, Kombinatorik | offen |
 | 7 | **Gedächtnis/Aufmerksamkeit/Exekutive Funktionen:** Regelwechsel-Sortierspiel (Farbe→Form), Planungsaufgaben (Zähneputzen, Rucksack), Veränderungen erkennen, Geräuschfolgen, Metakognitions-Fragen | offen |
 | 8 | **Weitere Welten:** Lesen (Silben, Sätze, Texte), Geräusche (Aufnahmen Tier/Alltag), Schreibwerkstatt mit Schreibrichtung, Gefühle & soziale Situationen, Schulvorbereitung | offen |
 | 9 | **Lernreise konfigurierbar** (Eltern wählen Dauer/Reihenfolge/Bereiche), Offline-Download pro Welt mit Speicheranzeige | offen |

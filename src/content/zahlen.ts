@@ -200,7 +200,7 @@ const rechnen: Activity = {
     return choice({
       prompt: `Auf ${zahlWort(groups)} Tellern liegen je ${zahlWort(each)} ${p.plural}. Wie viele ${p.plural} sind es insgesamt?`,
       promptText: `${groups} mal ${each} = ?`,
-      stimulus: { t: 'row', items: Array.from({ length: groups }, () => ({ t: 'group', name, n: each, layout: 'tight' } as Visual)) },
+      stimulus: { t: 'row', items: Array.from({ length: groups }, () => ({ t: 'group', name, n: each, layout: 'plate' } as Visual)) },
       options: o.options, correct: o.correct, optionLabels: o.labels,
       explain: `${groups} mal ${each} ist ${groups * each}. Zum Beispiel: ${Array.from({ length: groups }, () => each).join(' plus ')}.`,
       parentNote: 'Malnehmen als wiederholte Addition gleicher Gruppen.',

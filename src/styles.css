@@ -55,9 +55,9 @@ h1, h2, h3 { margin: .2em 0; line-height: 1.2; }
 .tile-icon { width: 100%; max-width: 130px; height: 80px; display: grid; place-items: center; overflow: hidden; }
 .tile-icon .vis-matrix, .act-icon .vis-matrix { width: auto; height: 100%; aspect-ratio: 1; gap: 3px; }
 .tile-icon .vis-cell, .act-icon .vis-cell { padding: 2px !important; border-radius: 6px !important; }
-.tile-icon .q, .act-icon .q { font-size: 1rem; }
+.tile-icon .q, .act-icon .q { font-size: .8rem; line-height: 1; }
 .tile-icon .vis-row, .act-icon .vis-row { gap: 2px; }
-.tile-title { font-weight: 700; font-size: 1.02rem; text-align: center; }
+.tile-title { font-weight: 700; font-size: 1.02rem; text-align: center; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; max-width: 100%; }
 
 /* ===== World ===== */
 .task-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -104,7 +104,7 @@ h1, h2, h3 { margin: .2em 0; line-height: 1.2; }
 .stimulus { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); padding: 10px; display: grid; place-items: center; margin: 0 auto 10px; width: min(100%, 520px); height: clamp(110px, 26vh, 240px); }
 .stimulus.auto { height: auto; width: auto; max-width: 100%; }
 .stimulus.auto .vis-matrix { width: min(100%, 34vh, 380px); }
-.vis-row .vis-cell.plate { background: #fff6e6; border-radius: 50%; box-shadow: inset 0 0 0 2px #ecd9b8; padding: 6%; }
+.vis-row .vis-cell.plate { background: #fff6e6; border-radius: 50%; box-shadow: inset 0 0 0 2px #ecd9b8; padding: 9%; max-width: 160px; }
 .stimulus.big { height: clamp(150px, 34vh, 300px); }
 .stimulus.wide { width: 100%; max-width: 900px; height: clamp(80px, 18vh, 150px); }
 .options { display: grid; gap: 10px; width: 100%; max-width: 760px; margin: 0 auto; }
@@ -119,6 +119,9 @@ h1, h2, h3 { margin: .2em 0; line-height: 1.2; }
 .option.dim { opacity: .2; }
 .option.shake { animation: shake .4s; }
 .option.num { aspect-ratio: auto; min-height: 64px; font-size: 1.8rem; font-weight: 800; }
+.option-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.opt-speaker { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; border: 0; background: var(--blue); color: var(--ink); display: grid; place-items: center; box-shadow: var(--shadow); flex: none; }
+.opt-speaker:active { transform: scale(.95); }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -254,16 +257,108 @@ input[type=checkbox] { width: 24px; height: 24px; min-height: 0; }
   .act-list { grid-template-columns: 1fr; }
   .level-dots .ldot { width: 44px; height: 44px; }
 }
+/* Word cards: long words must never be cut. */
+.option { min-width: 0; }
+.option .vis-text.big.glyph { font-size: clamp(2.4rem, 10vw, 4.2rem); line-height: 1; }
+.options.words .option .vis-text.big { font-size: clamp(1.2rem, 4.2vw, 2.6rem); overflow-wrap: anywhere; }
+.stimulus > .vis-text.big.glyph { font-size: clamp(3rem, 13vh, 7rem); line-height: 1; }
+.option .vis-text { max-width: 100%; }
+
+/* Many answer cards (7+): the grid fills the free height, every row equally – no scrolling. */
+@media (min-height: 521px), (orientation: portrait) {
+  .task-area > .choice.many { height: 100%; margin: 0; display: flex; flex-direction: column; }
+  .choice.many > .stimulus { flex: none; }
+  .choice.many > .options { flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
+  .choice.many > .options .option { aspect-ratio: auto; height: 100%; max-height: none; min-height: 44px; }
+}
+
+/* Small portrait phones: less height for pictures so that the answer buttons stay visible. */
+@media (max-height: 700px) and (orientation: portrait) {
+  .stimulus.big { height: clamp(110px, 27vh, 300px); }
+  .open .think { margin: 4px 0; font-size: 1rem; }
+  .icon-btn.speaker.big { width: 56px; height: 56px; min-width: 56px; }
+  .agrid { width: min(86vw, 30vh, 360px); }
+  .program { min-height: 44px; padding: 4px 8px; }
+  .arrow-pad { gap: 6px; }
+  .arrow-pad .option.num { width: 58px; min-height: 56px; }
+  .arrows { gap: 8px; }
+}
+
+/* Landscape phones (low height): compact bars, picture left – answers/controls right. */
 @media (max-height: 520px) and (orientation: landscape) {
-  .task-screen { grid-template-rows: auto auto 1fr auto; gap: 4px; }
-  .stimulus { height: 22vh; margin-bottom: 4px; }
-  .option { max-height: 30vh; }
-  .choice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; align-items: center; }
-  .choice .stimulus { height: 52vh; }
-  .choice .multi-count, .choice .hint-line { grid-column: 1 / -1; }
-  .icon-btn.speaker.big { width: 52px; height: 52px; min-width: 52px; }
+  .screen.task-screen { padding-top: calc(6px + var(--sat)); padding-bottom: calc(6px + var(--sab)); }
+  .task-screen { grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 4px; }
+  .task-screen .task-bar { margin-bottom: 0; }
+  .task-screen .task-bar .icon-btn { width: 48px; height: 48px; min-width: 48px; }
+  .prompt-row { padding: 2px 10px 2px 2px; }
+  .prompt { font-size: 1.05rem; }
+  .icon-btn.speaker.big { width: 48px; height: 48px; min-width: 48px; }
   .task-foot .foot-btn { min-height: 48px; }
   .home-head .mascot { display: none; }
+  .task-area { padding: 2px; }
+  .task-area > .choice, .task-area > .open, .task-area > .arrows, .task-area > .sequence, .task-area > .trace,
+  .task-area > .picmem, .task-area > .aspan { height: 100%; margin: 0; }
+
+  /* choice tasks */
+  .choice { display: grid; gap: 6px 12px; grid-template-rows: minmax(0, 1fr) auto auto; }
+  .choice.lay-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .choice.lay-full, .choice.lay-stack { grid-template-columns: minmax(0, 1fr); }
+  .choice.lay-stack { grid-template-rows: minmax(0, 1fr) minmax(0, 1.3fr) auto; }
+  .choice > .stimulus { grid-column: 1; grid-row: 1; height: 100%; width: 100%; max-width: none; margin: 0; min-height: 0; }
+  .choice.lay-side.has-listen > .stimulus { grid-row: 1; }
+  .choice.lay-side > .listen { grid-column: 1; grid-row: 2; margin: 0 auto; }
+  .choice.lay-side:not(:has(> .stimulus)) > .listen { grid-row: 1 / span 2; align-self: center; }
+  .choice > .stimulus.auto { height: 100%; width: 100%; }
+  .choice > .stimulus.auto .vis-matrix { width: min(100%, calc(100dvh - 200px)); height: auto; aspect-ratio: 1; grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr)); gap: 5px; }
+  .choice > .stimulus.auto .vis-matrix .vis-cell { aspect-ratio: auto; min-height: 0; padding: 3px; }
+  .choice > .options { grid-template-columns: repeat(var(--lcols), minmax(0, 1fr)); grid-template-rows: repeat(var(--lrows), minmax(0, 1fr)); height: 100%; max-width: none; align-content: stretch; gap: 8px; }
+  .choice.lay-side > .options { grid-column: 2; grid-row: 1 / span 2; }
+  .choice.lay-full > .options { grid-column: 1; grid-row: 1 / span 2; }
+  .choice.lay-stack > .options { grid-column: 1; grid-row: 2; }
+  .choice > .options .option, .choice > .options .option-wrap { aspect-ratio: auto; height: 100%; min-height: 44px; max-height: none; }
+  .choice > .options .option { padding: 6px; }
+  .option-wrap { flex-direction: row; gap: 6px; }
+  .option-wrap .option { flex: 1; min-width: 0; }
+  .choice > .multi-count, .choice > .hint-line { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+
+  /* open speech tasks: picture left, help + buttons right */
+  .open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-content: center; gap: 4px 14px; }
+  .open > .stimulus { grid-column: 1; grid-row: 1 / span 5; height: 100%; max-height: calc(100dvh - 190px); margin: 0; width: 100%; }
+  .open > :not(.stimulus) { grid-column: 2; }
+  .open .think { display: none; }
+  .open .scaffolds { font-size: 1rem; margin: 0; }
+  .open .model { font-size: 1.05rem; margin: 0; }
+
+  /* arrows: board left, program and arrow keys right */
+  .arrows { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 6px 14px; }
+  .arrows > .agrid { grid-column: 1; grid-row: 1 / span 3; width: min(42vw, calc(100dvh - 190px)); }
+  .arrows > :not(.agrid) { grid-column: 2; width: 100%; }
+  .program { min-height: 44px; padding: 4px 8px; }
+  .arrow-pad { gap: 6px; }
+  .arrow-pad .option.num { width: 56px; min-height: 52px; }
+
+  /* memory grids, picture memory, number span, go/no-go, tracing */
+  .sequence, .aspan { flex-direction: row; justify-content: center; gap: 20px; }
+  .grid { width: min(60vw, calc(100dvh - 176px)); gap: 6px; }
+  .picmem { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 16px; }
+  .picmem > .slots { grid-column: 1; max-width: 40vw; }
+  .picmem > :not(.slots) { grid-column: 2; }
+  .picmem > .stimulus.big { height: calc(100dvh - 200px); }
+  .picmem > .options { grid-template-columns: repeat(4, 1fr); }
+  .picmem > .options .option { aspect-ratio: auto; height: calc((100dvh - 220px) / 2); min-height: 48px; }
+  .numpad { width: min(44vw, 300px); gap: 6px; }
+  .numpad .option.num { min-height: 48px; padding: 4px; }
+  .gonogo.intro { flex-direction: row; justify-content: center; }
+  .rule-card > svg { height: 70px; }
+  .gonogo.stage { width: min(60vw, calc(100dvh - 190px)); padding: 16px; }
+  .trace { flex-direction: row; justify-content: center; gap: 14px; }
+  .trace-box { width: min(70vw, calc((100dvh - 190px) * 1.5)); }
+  .trace .row-actions { flex-direction: column; margin: 0; }
+}
+
+/* Laptop / desktop: tracing box must leave room for its buttons. */
+@media (min-height: 521px) {
+  .trace-box { width: min(96vw, 820px, calc((100dvh - 360px) * 1.5)); }
 }
 
 /* ===== Print: only print areas, white, low ink ===== */
@@ -279,4 +374,37 @@ input[type=checkbox] { width: 24px; height: 24px; min-height: 0; }
   .overview { padding: 12mm; font-size: 11pt; }
   .parents-body { box-shadow: none; }
   .vis-svg * { stroke-width: inherit; }
+}
+
+/* Word answer cards (Wort und Bild): flat cards, two per row on narrow screens. */
+.options.words .option { aspect-ratio: auto; height: clamp(64px, 12vh, 110px); }
+@media (max-width: 520px) { .options.words.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-height: 520px) and (orientation: landscape) { .choice > .options.words .option { height: 100%; } }
+
+/* World tiles and game cards: icons fully visible, never cut, large enough. */
+.vis-matrix .vis-cell { min-width: 0; min-height: 0; }
+.tile-icon .vis-matrix, .act-icon .vis-matrix { width: auto; height: 100%; max-width: 100%; aspect-ratio: 1; grid-template-rows: repeat(var(--rows, 2), minmax(0, 1fr)); }
+.tile-icon .vis-matrix .vis-cell, .act-icon .vis-matrix .vis-cell { aspect-ratio: auto; overflow: hidden; }
+.tile-icon .vis-text.big { font-size: 3rem; line-height: 1; }
+@media (max-width: 520px) {
+  .tile-icon { width: 100%; max-width: 120px; height: 64px; }
+}
+/* explicit sizes: percentage heights do not resolve inside the auto-sized icon boxes */
+.tile-icon .vis-matrix { width: 76px; height: 76px; }
+.act-icon .vis-matrix { width: 68px; height: 68px; }
+@media (max-width: 520px) { .tile-icon .vis-matrix { width: 60px; height: 60px; } }
+@media (max-height: 520px) and (orientation: landscape) {
+  /* the "?" of the empty field must fit into small matrix / pattern cells */
+  .choice > .stimulus .q { font-size: clamp(.9rem, 5vh, 1.5rem); line-height: 1; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /* rows of pictures (patterns, analogies): cells shrink to the available height */
+  .choice > .stimulus > .vis-row { height: 100%; }
+  .choice > .stimulus > .vis-row > .vis-cell { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .choice > .stimulus > .vis-row > .vis-cell.empty { max-width: min(120px, calc(100dvh - 250px)); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /* flex (not grid) so that percentage heights of the picture row resolve */
+  .choice > .stimulus { display: flex; align-items: center; justify-content: center; }
+  .choice > .stimulus > .vis-svg, .choice > .stimulus > svg { height: 100%; }
 }

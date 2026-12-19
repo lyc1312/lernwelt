@@ -3,7 +3,7 @@ import { ZAHLEN } from './zahlen';
 import { SPRACHE } from './sprache';
 import { LOGIK } from './logik';
 import { GEDAECHTNIS, KONZENTRATION } from './gedaechtnis';
-import { BILDER, BUCHSTABEN, GEFUEHLE, GERAEUSCHE, KNOBELN, SCHREIBEN } from './weitere';
+import { BILDER, BUCHSTABEN, GEFUEHLE, GERAEUSCHE, RAETSEL, SCHREIBEN } from './weitere';
 
 export interface World { id: WorldId; title: string; spoken: string; icon: Visual; tint: string }
 
@@ -18,9 +18,9 @@ export const WORLDS: World[] = [
   { id: 'geraeusche', title: 'Geräuschewelt', spoken: 'Geräuschewelt', icon: { t: 'text', text: '♪', big: true }, tint: '#fbe1d3' },
   { id: 'schreiben', title: 'Schreibwerkstatt', spoken: 'Schreibwerkstatt', icon: { t: 'text', text: '∿', big: true }, tint: '#efe6d8' },
   { id: 'gefuehle', title: 'Gefühlswelt', spoken: 'Gefühlswelt', icon: { t: 'face', emotion: 'froh' }, tint: '#fcdcd6' },
-  { id: 'knobeln', title: 'Knobelwelt', spoken: 'Knobelwelt', icon: { t: 'text', text: '?', big: true }, tint: '#e2e0f5' },
+  { id: 'knobeln', title: 'Rätselwelt', spoken: 'Rätselwelt', icon: { t: 'text', text: '?', big: true }, tint: '#e2e0f5' },
 ];
 
-export const ACTIVITIES: Activity[] = [...ZAHLEN, ...SPRACHE, ...BUCHSTABEN, ...LOGIK, ...GEDAECHTNIS, ...KONZENTRATION, ...BILDER, ...GERAEUSCHE, ...SCHREIBEN, ...GEFUEHLE, ...KNOBELN];
+export const ACTIVITIES: Activity[] = [...ZAHLEN, ...SPRACHE, ...BUCHSTABEN, ...LOGIK, ...GEDAECHTNIS, ...KONZENTRATION, ...BILDER, ...GERAEUSCHE, ...SCHREIBEN, ...GEFUEHLE, ...RAETSEL];
 export const activityById = (id: string) => ACTIVITIES.find((a) => a.id === id);
 export const activitiesOf = (w: WorldId) => ACTIVITIES.filter((a) => a.world === w);
