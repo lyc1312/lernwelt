@@ -227,3 +227,30 @@ describe('letter names (Buchstabenwelt) – names only, never isolated letters o
     }
   });
 });
+
+describe('Zahlenkarten werden vorgelesen (nur die Zahl, verrät nicht die Lösung)', () => {
+  it('jede Aufgabe mit reinen Zahlenkarten hat zu jeder Karte genau ihre Zahl als Vorlese-Text', () => {
+    let checked = 0;
+    for (const a of ACTIVITIES) {
+      for (const level of a.levels) {
+        for (let s = 1; s <= 40; s++) {
+          const t = a.generate(level as Level, makeRng(s * 104729 + level));
+          if (t.kind !== 'choice' || !t.options.every((v) => v.t === 'num')) continue;
+          checked++;
+          expect(t.optionSpeech, `${a.id} L${level}`).toBeDefined();
+          expect(t.optionSpeech!.length).toBe(t.options.length);
+          t.options.forEach((v, i) => {
+            const n = Number((v as { value: number | string }).value);
+            const say = t.optionSpeech![i];
+            expect(say.length).toBeGreaterThan(0);
+            // Wort für 0–12, sonst die Ziffernfolge (Sprachausgabe liest sie auf Deutsch vor)
+            if (n > 12) expect(say).toBe(String(n));
+            else expect(say).toMatch(/^[a-zäöüß]+$/);
+          });
+          expect(new Set(t.optionSpeech).size).toBe(t.options.length);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(50);
+  });
+});

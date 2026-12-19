@@ -1,6 +1,11 @@
 # Projektstatus
 
-**Version 0.2 · Stand: 19.12.2026 · Commit siehe `git log`**
+**Version 0.2.1 · Stand: 19.12.2026 · Commit siehe `git log`**
+
+## Neu in Version 0.2.1 (19.12.2026)
+- **Zahlen vorlesen:** Jede Zahlen-Antwortkarte hat einen Lautsprecher, der nur die Zahl vorliest („drei“) – verrät nie die Lösung. Automatisch für alle Aufgaben mit Zahlenkarten (`choice()` in `src/content/helpers.ts`), Test in `tests/generators.test.ts`.
+- **Fehler behoben (Malrechnen):** Obst auf den Tellern war am kleinen Handy nur punktgroß (Prozent-Abstand bezog sich auf die ganze Zeile); bei nur 2 Tellern fehlten die Teller ganz (3 + 3 sah aus wie 4 + 2). End-to-End-Prüfung meldet jetzt zu kleine Bilder in Zellen.
+- App ist auf GitHub (lyc1312/lernwelt, öffentlich) und als Webseite online: https://lyc1312.github.io/lernwelt/ – Aktualisierung nur durch manuellen Start des Workflows.
 
 ## Neu in Version 0.2 (19.12.2026)
 - **Österreichisches Standarddeutsch** verbindlich: Wortliste `OESTERREICHISCH.md` („nicht verwenden → stattdessen“), automatischer Test `tests/austrian.test.ts` prüft alle Texte. Ersetzt: Anlaut-Hinweiswort beim Stern „Stuhl“ → „Stein“, Schwungübung „Treppe“ → „Stiege“, „Kleiderschrank“ → „Kleiderkasten“.

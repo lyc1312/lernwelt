@@ -249,7 +249,7 @@ export const VisualView = memo(function VisualView({ v }: { v: Visual }) {
     case 'num': return <span className="vis-num">{v.value}</span>;
     case 'text': return <span className={`vis-text${v.big ? ' big' : ''}${[...v.text].length <= 2 ? ' glyph' : ''}`}>{v.text}</span>;
     case 'row':
-      return <div className="vis-row">{v.items.map((it, i) => <div key={i} className={it ? (it.t === 'group' && v.items.filter((x) => x?.t === 'group').length > 2 ? 'vis-cell plate' : 'vis-cell') : 'vis-cell empty'}>{it ? <VisualView v={it} /> : <span className="q">?</span>}</div>)}</div>;
+      return <div className="vis-row">{v.items.map((it, i) => <div key={i} className={it ? (it.t === 'group' && (it.layout === 'plate' || v.items.filter((x) => x?.t === 'group').length > 2) ? 'vis-cell plate' : 'vis-cell') : 'vis-cell empty'}>{it ? <VisualView v={it} /> : <span className="q">?</span>}</div>)}</div>;
     case 'matrix':
       return (
         <div className="vis-matrix" style={{ gridTemplateColumns: `repeat(${v.cols}, minmax(0, 1fr))`, ['--rows' as string]: Math.ceil(v.cells.length / v.cols) }}>

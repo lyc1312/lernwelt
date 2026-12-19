@@ -35,7 +35,13 @@ export function numberOptions(r: Rng, correct: number, count: number, min: numbe
 }
 
 export function choice(partial: Omit<ChoiceTask, 'kind'>): ChoiceTask {
-  return { kind: 'choice', ...partial };
+  const task: ChoiceTask = { kind: 'choice', ...partial };
+  // Zahlenkarten bekommen automatisch einen Lautsprecher, der nur die Zahl vorliest
+  // (verrät nie, welche Karte richtig ist – das Kind muss trotzdem zählen/rechnen).
+  if (!task.optionSpeech && task.options.length > 0 && task.options.every((v) => v.t === 'num')) {
+    task.optionSpeech = task.options.map((v) => (v.t !== 'num' ? '' : typeof v.value === 'number' ? zahlWort(v.value) : String(v.value)));
+  }
+  return task;
 }
 
 /** Put the correct visual among distractors, shuffled. */

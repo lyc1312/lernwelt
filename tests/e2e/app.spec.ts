@@ -76,6 +76,15 @@ async function layoutProblems(page: Page, where: string, opts: { taskScreen: boo
         }
       }
     }
+    // Bilder in Tellern/Zellen dürfen nicht auf Punktgröße schrumpfen (Kind muss zählen können).
+    for (const cell of [...document.querySelectorAll('.vis-cell')].filter(visible) as HTMLElement[]) {
+      const svg = cell.querySelector(':scope > .vis-svg');
+      if (!svg) continue;
+      const cr = cell.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      if (Math.min(sr.width, sr.height) < Math.min(cr.width, cr.height) * 0.5) {
+        out.push(`Bild in Zelle viel zu klein (${Math.round(sr.width)}px in ${Math.round(cr.width)}px)`);
+      }
+    }
     /** Part of the element that is really visible (clipped by scroll/overflow containers). */
     const visRect = (el: Element) => {
       const r = el.getBoundingClientRect();
